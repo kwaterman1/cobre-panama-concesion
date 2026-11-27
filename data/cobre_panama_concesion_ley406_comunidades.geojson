@@ -1,0 +1,441 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "Concesión Ley 406 de 2023",
+    "zona": "Zona 1",
+    "corregimientos": "Coclé del Norte, San Juan de Turbe, Nueva Esperanza",
+    "ha_contrato": 4000,
+    "cuenca_canal_ley44": "Sí, salvo franja norte (~1 km) que podría drenar al Caimito",
+    "fuente": "Contrato Ley 406, Cláusula Primera (WGS84); declarado inconstitucional 27 nov 2023"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.699728,
+       8.856975
+      ],
+      [
+       -80.627264,
+       8.856975
+      ],
+      [
+       -80.627264,
+       8.811686
+      ],
+      [
+       -80.699728,
+       8.811686
+      ],
+      [
+       -80.699728,
+       8.856975
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "Concesión Ley 406 de 2023",
+    "zona": "Zona 2",
+    "corregimientos": "Coclé del Norte",
+    "ha_contrato": 6600,
+    "cuenca_canal_ley44": "No, salvo franja este (~1 km) por confirmar; drena al Petaquilla",
+    "fuente": "Contrato Ley 406, Cláusula Primera (WGS84); declarado inconstitucional 27 nov 2023"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.754075,
+       8.911322
+      ],
+      [
+       -80.699728,
+       8.911322
+      ],
+      [
+       -80.699728,
+       8.811686
+      ],
+      [
+       -80.754075,
+       8.811686
+      ],
+      [
+       -80.754075,
+       8.911322
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "Concesión Ley 406 de 2023",
+    "zona": "Zona 3",
+    "corregimientos": "Coclé del Norte, San Juan de Turbe",
+    "ha_contrato": 555.1,
+    "cuenca_canal_ley44": "Sí",
+    "fuente": "Contrato Ley 406, Cláusula Primera (WGS84); declarado inconstitucional 27 nov 2023"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.681611,
+       8.811686
+      ],
+      [
+       -80.627264,
+       8.811686
+      ],
+      [
+       -80.627264,
+       8.802714
+      ],
+      [
+       -80.643989,
+       8.802714
+      ],
+      [
+       -80.643989,
+       8.803636
+      ],
+      [
+       -80.645353,
+       8.803636
+      ],
+      [
+       -80.645353,
+       8.804956
+      ],
+      [
+       -80.651725,
+       8.804956
+      ],
+      [
+       -80.651725,
+       8.809078
+      ],
+      [
+       -80.654978,
+       8.809078
+      ],
+      [
+       -80.654978,
+       8.802714
+      ],
+      [
+       -80.681611,
+       8.802714
+      ],
+      [
+       -80.681611,
+       8.811686
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "Concesión Ley 406 de 2023",
+    "zona": "Zona 4",
+    "corregimientos": "San Juan de Turbe, Nueva Esperanza",
+    "ha_contrato": 1800,
+    "cuenca_canal_ley44": "Sí",
+    "fuente": "Contrato Ley 406, Cláusula Primera (WGS84); declarado inconstitucional 27 nov 2023"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.627264,
+       8.847931
+      ],
+      [
+       -80.600133,
+       8.847931
+      ],
+      [
+       -80.600133,
+       8.793569
+      ],
+      [
+       -80.627264,
+       8.793569
+      ],
+      [
+       -80.627264,
+       8.847931
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "Comunidad (Fig. 2-4, EsIA 2010)",
+    "comunidad": "Nuevo Sinaí",
+    "lat": 8.89139,
+    "lon": -80.63498,
+    "utm17n_wgs84_e": 540133,
+    "utm17n_wgs84_n": 982865,
+    "concesion_ley406": "Fuera",
+    "dist_limite_km": 3.81,
+    "nota": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.63498,
+     8.89139
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "Comunidad (Fig. 2-4, EsIA 2010)",
+    "comunidad": "Fontalito",
+    "lat": 8.86448,
+    "lon": -80.71284,
+    "utm17n_wgs84_e": 531574,
+    "utm17n_wgs84_n": 979882,
+    "concesion_ley406": "Dentro (Zona 2)",
+    "dist_limite_km": 1.44,
+    "nota": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.71284,
+     8.86448
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "Comunidad (Fig. 2-4, EsIA 2010)",
+    "comunidad": "San Benito",
+    "lat": 8.83541,
+    "lon": -80.61594,
+    "utm17n_wgs84_e": 542233,
+    "utm17n_wgs84_n": 976678,
+    "concesion_ley406": "Dentro (Zona 4)",
+    "dist_limite_km": 1.25,
+    "nota": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.61594,
+     8.83541
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "Comunidad (Fig. 2-4, EsIA 2010)",
+    "comunidad": "Los Molejones",
+    "lat": 8.78623,
+    "lon": -80.63524,
+    "utm17n_wgs84_e": 540115,
+    "utm17n_wgs84_n": 971238,
+    "concesion_ley406": "Fuera",
+    "dist_limite_km": 1.19,
+    "nota": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.63524,
+     8.78623
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "Comunidad (Fig. 2-4, EsIA 2010)",
+    "comunidad": "San Juan de Turbe",
+    "lat": 8.78585,
+    "lon": -80.62171,
+    "utm17n_wgs84_e": 541603,
+    "utm17n_wgs84_n": 971197,
+    "concesion_ley406": "Fuera",
+    "dist_limite_km": 0.85,
+    "nota": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.62171,
+     8.78585
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "Comunidad (Fig. 2-4, EsIA 2010)",
+    "comunidad": "Nuevo San José",
+    "lat": 8.7952,
+    "lon": -80.60657,
+    "utm17n_wgs84_e": 543268,
+    "utm17n_wgs84_n": 972232,
+    "concesion_ley406": "Dentro (Zona 4)",
+    "dist_limite_km": 0.18,
+    "nota": "A menos de 300 m del límite: confirmar en campo"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.60657,
+     8.7952
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "Comunidad (Fig. 2-4, EsIA 2010)",
+    "comunidad": "Caña Brava",
+    "lat": 8.89147,
+    "lon": -80.7286,
+    "utm17n_wgs84_e": 529839,
+    "utm17n_wgs84_n": 982865,
+    "concesion_ley406": "Dentro (Zona 2)",
+    "dist_limite_km": 2.19,
+    "nota": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.7286,
+     8.89147
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "Comunidad (Fig. 2-4, EsIA 2010)",
+    "comunidad": "Nueva Lucha",
+    "lat": 8.89941,
+    "lon": -80.73502,
+    "utm17n_wgs84_e": 529133,
+    "utm17n_wgs84_n": 983742,
+    "concesion_ley406": "Dentro (Zona 2)",
+    "dist_limite_km": 1.32,
+    "nota": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.73502,
+     8.89941
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "Comunidad (Fig. 2-4, EsIA 2010)",
+    "comunidad": "Nazareth",
+    "lat": 8.80417,
+    "lon": -80.58783,
+    "utm17n_wgs84_e": 545327,
+    "utm17n_wgs84_n": 973226,
+    "concesion_ley406": "Fuera",
+    "dist_limite_km": 1.35,
+    "nota": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.58783,
+     8.80417
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "Comunidad (Fig. 2-4, EsIA 2010)",
+    "comunidad": "Coclesito",
+    "lat": 8.80747,
+    "lon": -80.55713,
+    "utm17n_wgs84_e": 548703,
+    "utm17n_wgs84_n": 973595,
+    "concesion_ley406": "Fuera",
+    "dist_limite_km": 4.73,
+    "nota": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.55713,
+     8.80747
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "Comunidad (Fig. 2-4, EsIA 2010)",
+    "comunidad": "Villa del Carmen",
+    "lat": 8.80604,
+    "lon": -80.55446,
+    "utm17n_wgs84_e": 548997,
+    "utm17n_wgs84_n": 973437,
+    "concesion_ley406": "Fuera",
+    "dist_limite_km": 5.02,
+    "nota": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.55446,
+     8.80604
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "Comunidad (Fig. 2-4, EsIA 2010)",
+    "comunidad": "Río Caimito",
+    "lat": 9.0205,
+    "lon": -80.68061,
+    "utm17n_wgs84_e": 535103,
+    "utm17n_wgs84_n": 997134,
+    "concesion_ley406": "Fuera",
+    "dist_limite_km": 12.25,
+    "nota": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.68061,
+     9.0205
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cobre Panamá: concesión, comunidades y Cuenca del Canal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobrio, técnico, de mesa de análisis; hallazgo primero.
+   IDEA: hoja de plano catastral, con cuadrícula UTM y polígonos del contrato.
+   PICTURE: mapa SVG propio de las 4 zonas, comunidades y límite de la Ley 44.
+   COLOUR and TYPE: papel blanco, cobre (mina) dominante, verde azulado (agua/Canal) de apoyo, rojo para "dentro". Archivo + Source Sans 3.
+   LAYOUT: titular y cifras, mapa ancho con capas y ficha, luego tres respuestas en orden. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#14120f);--ink:light-dark(#1d1a16,#ece6dc);--mut:light-dark(#6b645a,#a69d90);
+--line:light-dark(#e2ddd3,#2e2a24);--card:light-dark(#ffffff,#1c1915);
+--cu:light-dark(#b5652b,#e08a4c);--cu2:light-dark(#f3e1d2,#3a2618);
+--wa:light-dark(#0f7c78,#4cc2bb);--wa2:light-dark(#dcefee,#11302e);
+--in:light-dark(#c1121f,#ff5a5f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(28px,4.2vw,46px);font-weight:800;max-width:24ch}
+h2{font-size:clamp(23px,2.6vw,31px);font-weight:800}
+h3{font-size:18px;font-weight:700}
+p{max-width:68ch;margin:.4em 0 .8em}
+a{color:var(--wa)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.top{border-bottom:1px solid var(--line)}
+.meta{color:var(--mut);font-size:14px;margin-bottom:14px}
+.lede{font-size:18px;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+.kpi{background:var(--card);padding:16px 18px}
+.kpi b{display:block;font:800 clamp(24px,3vw,34px)/1.1 Archivo,sans-serif;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mut)}
+.kpi.r b{color:var(--in)}.kpi.w b{color:var(--wa)}.kpi.c b{color:var(--cu)}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);overflow-x:auto}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+nav.scroll a:hover{background:var(--cu2)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;margin-top:16px}
+.fig{position:relative;min-height:460px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.side{display:flex;flex-direction:column;gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.layers label{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer;font-size:15px}
+.layers input{width:20px;height:20px;accent-color:var(--cu)}
+.sw{width:18px;height:12px;border-radius:2px;flex:none}
+#ficha h3{margin-bottom:6px}#ficha dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:15px}
+#ficha dt{color:var(--mut)}#ficha dd{margin:0}
+.hint{color:var(--mut);font-size:14px}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.t-in{background:color-mix(in srgb,var(--in) 14%,transparent);color:var(--in)}
+.t-out{background:var(--line);color:var(--mut)}
+.t-alta{background:color-mix(in srgb,var(--in) 14%,transparent);color:var(--in)}
+.t-media{background:var(--cu2);color:var(--cu)}
+.t-si{background:var(--wa2);color:var(--wa)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0 6px}
+th{font-family:Archivo,sans-serif;font-weight:700;text-align:left;font-size:13.5px;color:var(--mut);border-bottom:2px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--cu2)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.bars .row{display:grid;grid-template-columns:70px minmax(0,1fr) 92px;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar{height:22px;background:var(--line);border-radius:4px;display:flex;overflow:hidden}
+.bar i{display:block;height:100%}
+.note{border-left:3px solid var(--cu);padding:6px 14px;margin:14px 0;background:var(--card)}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+ul{padding-left:20px}li{margin:4px 0;max-width:70ch}
+.btn{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--cu);background:var(--cu);color:#fff;cursor:pointer}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--wa);outline-offset:2px}
+footer{color:var(--mut);font-size:14px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media(max-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr)}.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.side{grid-template-columns:minmax(0,1fr)}.fig{min-height:0;aspect-ratio:25/19}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:p 1.6s ease-out 2}@keyframes p{0%{stroke-width:0}60%{stroke-width:14}100%{stroke-width:0}}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+
+<header class="band top"><div class="wrap">
+  <div class="meta">MEF · Análisis territorial de la mina Cobre Panamá · 27 de noviembre de 2026</div>
+  <h1>Seis comunidades viven dentro de la concesión, y cerca de la mitad del área está en la Cuenca del Canal</h1>
+  <p class="lede">Superposición del polígono oficial de la concesión (Contrato Ley 406 de 2023, cuatro zonas en WGS84) con los poblados de la línea base del EsIA 2010 y los límites de la Cuenca del Canal restituidos por la Ley 44 de 1999.</p>
+  <div class="kpis">
+    <div class="kpi c"><b>12,955 ha</b><span>Concesión en 4 zonas, distrito de Donoso y Omar Torrijos Herrera</span></div>
+    <div class="kpi r"><b>6 de 12</b><span>Comunidades del mapa base dentro de la concesión</span></div>
+    <div class="kpi w"><b>44–58 %</b><span>De la concesión en la Cuenca del Canal (5,650–7,510 ha)</span></div>
+    <div class="kpi"><b>3 alta</b><span>Comunidades a 3 km o menos de componentes con agua de contacto</span></div>
+  </div>
+</div></header>
+
+<nav class="scroll" aria-label="Secciones">
+  <a href="#mapa">Mapa</a><a href="#comunidades">1. Comunidades</a><a href="#agua">2. Agua</a><a href="#cuenca">3. Cuenca del Canal</a><a href="#metodo">Método y límites</a><a href="#datos">Datos</a>
+</nav>
+
+<section class="band" id="mapa"><div class="wrap">
+  <h2>Mapa de la concesión</h2>
+  <p class="hint">Toca una comunidad para ver su ficha (en el teléfono, los nombres de las comunidades fuera de la concesión aparecen al tocarlas). Coordenadas UTM 17N WGS84; cuadrícula cada 2 km.</p>
+  <div class="mapgrid">
+    <div class="fig" id="fig"><svg id="map" role="img" aria-label="Mapa de las cuatro zonas de la concesión, comunidades y límite de la Cuenca del Canal"></svg></div>
+    <div class="side">
+      <div class="box layers" role="group" aria-label="Capas">
+        <h3>Capas</h3>
+        <label><input type="checkbox" id="L-z" checked><span class="sw" style="background:var(--cu2);border:1.5px solid var(--cu)"></span>Concesión Ley 406 (4 zonas)</label>
+        <label><input type="checkbox" id="L-c" checked><span class="sw" style="background:var(--wa2);border:1.5px dashed var(--wa)"></span>Ley 44: recuadro Coclé del Norte</label>
+        <label><input type="checkbox" id="L-d" checked><span class="sw" style="border-top:2px dotted var(--mut);height:0"></span>Divisoria inferida</label>
+        <label><input type="checkbox" id="L-r" checked><span class="sw" style="background:#8a8f94;border-radius:50%"></span>Presa de relaves (aprox.)</label>
+        <label><input type="checkbox" id="L-p" checked><span class="sw" style="background:var(--in)"></span>Comunidades</label>
+      </div>
+      <div class="box" id="ficha" aria-live="polite"><h3>Ficha</h3><p class="hint">Selecciona una comunidad en el mapa o en la tabla.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="comunidades"><div class="wrap">
+  <h2>1. Comunidades dentro del área minera</h2>
+  <p>Con el polígono oficial, quedan <b>dentro</b> Nueva Lucha, Caña Brava y Fontalito (Zona 2, al oeste) y San Benito y Nuevo San José (Zona 4, al este). San Juan de Turbe, Los Molejones y Nazareth quedan fuera, pero a menos de 1.5 km del límite. Ningún poblado del mapa base está dentro de la huella operativa (tajos, botaderos, relaves).</p>
+  <div class="note">Nuevo San José está a <b>180 m</b> del borde de la Zona 4, menos que el margen de error del mapa base (±150 m más la diferencia entre datums). Conviene confirmarlo en campo.</div>
+  <table class="stack" id="tbl"><thead><tr><th>Comunidad</th><th>Concesión Ley 406</th><th class="n">Al límite (km)</th><th>Cuenca</th><th>Cuenca del Canal</th><th class="n">A componentes (km)</th><th>Exposición</th></tr></thead><tbody></tbody></table>
+  <p class="hint">Distancia a componentes y exposición: del análisis "Cobre Panamá: comunidades, agua y Cuenca del Canal" (MEF, 26 nov 2026). Distancia al límite: cálculo propio sobre el polígono de la Ley 406.</p>
+</div></section>
+
+<section class="band" id="agua"><div class="wrap two">
+  <div>
+    <h2>2. Comunidades que podrían verse afectadas por agua</h2>
+    <p><b>Exposición alta</b> (3 km o menos de componentes con agua de contacto, en la cuenca que recibe su drenaje): Nuevo Sinaí, a 1.0 km de la presa de relaves en la cuenca del Caimito; Fontalito, a 1.9 km de la mina en la cuenca del Petaquilla; y San Benito, a 2.6 km aguas abajo del Tajo Botija.</p>
+    <p><b>Exposición media</b> (3 a 10 km aguas abajo): Los Molejones, San Juan de Turbe, Nuevo San José, Nazareth, Coclesito y Villa del Carmen, en el sistema San Juan → Coclé del Norte; Caña Brava y Nueva Lucha en el Petaquilla; y Río Caimito, en la desembocadura junto al puerto.</p>
+  </div>
+  <div>
+    <h3>El riesgo por agua sale del área concesionada</h3>
+    <p>La presa de relaves y el puerto quedan <b>fuera</b> de las cuatro zonas: están en el área de servidumbre, que el contrato limitaba a 17,780 ha. Nuevo Sinaí está a 3.8 km de la concesión, pero a 1 km de la presa.</p>
+    <p class="hint">La exposición se mide por ubicación, no por impacto comprobado. El monitoreo revisado por SGS no muestra superaciones entre 2020 y 2023; el Tomo 12 de la auditoría identifica la presa de relaves y el agua de contacto como pasivos potenciales si se interrumpe su gestión.</p>
+  </div>
+</div></section>
+
+<section class="band alt" id="cuenca"><div class="wrap two">
+  <div>
+    <h2>3. Traslape con la Cuenca del Canal</h2>
+    <p>La Ley 44 de 1999, vigente otra vez desde el fallo de la Corte Suprema de julio de 2024, incluye la cuenca del río Coclé del Norte (162,561.67 ha). Su recuadro de coordenadas extremas empieza en <b>E 531,933</b>, así que la mayor parte de la Zona 2 queda fuera.</p>
+    <p>Dentro quedan las Zonas 3 y 4 y la parte sur de la Zona 1, donde están los tajos, los botaderos y la planta, que drenan por el río San Juan al Coclé del Norte. Hay dos franjas por confirmar: el norte de la Zona 1, que podría drenar al Caimito, y el borde este de la Zona 2.</p>
+    <p class="hint">El 24 de agosto de 2023 la ACP afirmó que el proyecto no interactuaba con la Cuenca del Canal; esa afirmación usaba los límites de la Ley 20 de 2006, hoy anulada.</p>
+  </div>
+  <div>
+    <h3>Hectáreas por zona</h3>
+    <div class="bars" id="bars"></div>
+    <p class="hint"><span class="sw" style="display:inline-block;background:var(--wa)"></span> En la Cuenca del Canal &nbsp; <span class="sw" style="display:inline-block;background:color-mix(in srgb,var(--wa) 35%,transparent)"></span> Por confirmar &nbsp; <span class="sw" style="display:inline-block;background:var(--line)"></span> Fuera</p>
+  </div>
+</div></section>
+
+<section class="band" id="metodo"><div class="wrap">
+  <h2>Método y límites</h2>
+  <ul>
+    <li><b>Concesión:</b> vértices de la Cláusula Primera del Contrato Ley 406 de 2023 (WGS84). La Corte Suprema declaró inconstitucional esa ley el 27 de noviembre de 2023; se usa porque es la delimitación pública más reciente. Las áreas calculadas suman 12,915 ha frente a 12,955.1 ha del contrato (0.3 % de diferencia por redondeo).</li>
+    <li><b>Comunidades:</b> ubicaciones leídas de la Figura 2-4 del Tomo 02 de la auditoría (EsIA 2010, NAD27), convertidas a WGS84. Precisión aproximada de ±150 m.</li>
+    <li><b>Cuenca del Canal:</b> solo hay un recuadro de coordenadas extremas (ACP, PIOTA anexo 1), no el polígono. La divisoria dentro de la huella se infirió de las Figuras 2-2 y 2-4 (~N 978,000). Por eso el traslape es un rango.</li>
+    <li><b>Presa de relaves:</b> dibujada de forma aproximada como referencia; no es un polígono georreferenciado.</li>
+  </ul>
+  <h3>Para cerrar el análisis</h3>
+  <ul>
+    <li>Pedir a la ACP o a MiAmbiente el shapefile oficial de la Cuenca del Canal (Ley 44) para reemplazar el rango por una cifra.</li>
+    <li>Pedir al MICI el polígono del área de servidumbre (17,780 ha), donde están la presa de relaves y el puerto.</li>
+    <li>Confirmar en campo Nuevo San José y el nombre de Fontalito; ubicar Nuevo Edén y Nueva Esperanza.</li>
+  </ul>
+</div></section>
+
+<section class="band alt" id="datos"><div class="wrap">
+  <h2>Datos</h2>
+  <p>GeoJSON en WGS84 con las 4 zonas y las 12 comunidades, listo para QGIS, Power BI o Leaflet.</p>
+  <button class="btn" id="copy">Copiar GeoJSON</button> <span class="hint" id="copied" aria-live="polite"></span>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <h3>Fuentes</h3>
+  <ul>
+    <li>Contrato de concesión, Ley 406 de 20 de octubre de 2023, Cláusula Primera (texto en el <a href="https://espaciocivico.org/sites/default/files/proyectos-ley/P1100.pdf">Proyecto de Ley 1100</a>).</li>
+    <li>ACP, <a href="https://pancanal.com/wp-content/uploads/2012/06/piota/anexos/anexo-01.pdf">PIOTA, anexo 1</a>: superficies y coordenadas extremas de la Región Occidental.</li>
+    <li>ACP, <a href="https://pancanal.com/cuencas-en-desarrollo-de-minera-no-interactuan-con-la-chcp/">Cuencas en desarrollo de minera no interactúan con la CHCP</a> (24 ago 2023).</li>
+    <li>Auditoría Integral del Proyecto Mina de Cobre Panamá, SGS Panamá Control Services (2026): Tomos 02, 05, 07, 10 y 12.</li>
+    <li>MEF, "Cobre Panamá: comunidades, agua y Cuenca del Canal" (26 nov 2026).</li>
+  </ul>
+  <p>Mapa de priorización, no delimitación oficial.</p>
+</div></footer>
+
+<script>
+{
+const Z=[{"z":"Zona 1","ha":4000,"c":"Coclé del Norte, San Juan de Turbe, Nueva Esperanza","pts":[[533017,979053],[540985,979060],[540990,974053],[533021,974046]]},{"z":"Zona 2","ha":6600,"c":"Coclé del Norte","pts":[[527037,985057],[533012,985062],[533021,974046],[527045,974042]]},{"z":"Zona 3","ha":555.1,"c":"Coclé del Norte, San Juan de Turbe","pts":[[535013,974048],[540990,974053],[540991,973061],[539152,973060],[539152,973161],[539002,973161],[539002,973307],[538301,973307],[538300,973762],[537943,973762],[537943,973058],[535014,973056]]},{"z":"Zona 4","ha":1800,"c":"San Juan de Turbe, Nueva Esperanza","pts":[[540986,978060],[543970,978064],[543976,972053],[540992,972050]]}];
+// n, E, N, lat, lon, concesión, km al límite, cuenca, canal, km a componentes, exposición, nota, dx, dy (desplazamiento de etiqueta)
+const C=[
+["Nuevo Sinaí",540133,982865,8.89139,-80.63498,"Fuera",3.81,"Río Caimito","No",1.0,"Alta","1 km de la presa de relaves; plan comunitario de riesgo y simulacro 2024",1,-1],
+["Fontalito",531574,979882,8.86448,-80.71284,"Zona 2",1.44,"Río Petaquilla","No",1.9,"Alta","Nombre de lectura dudosa en la figura",1,-1],
+["San Benito",542233,976678,8.83541,-80.61594,"Zona 4",1.25,"San Juan → Coclé del Norte","Sí",2.6,"Alta","Estación continua de aire y ruido; plan de riesgo 2024",1,-1],
+["Los Molejones",540115,971238,8.78623,-80.63524,"Fuera",1.19,"San Juan → Coclé del Norte","Sí",3.2,"Media","Punto de monitoreo de agua W-4",-1,1],
+["San Juan de Turbe",541603,971197,8.78585,-80.62171,"Fuera",0.85,"San Juan → Coclé del Norte","Sí",3.9,"Media","Corregimiento de la concesión",1,1],
+["Nuevo San José",543268,972232,8.7952,-80.60657,"Zona 4",0.18,"San Juan → Coclé del Norte","Sí (borde)",4.4,"Media","A 180 m del límite: confirmar en campo",1,1.5],
+["Caña Brava",529839,982865,8.89147,-80.7286,"Zona 2",2.19,"Río Petaquilla","No",4.6,"Media","Sin mención en los tomos revisados",1,1],
+["Nueva Lucha",529133,983742,8.89941,-80.73502,"Zona 2",1.32,"Río Petaquilla","No",5.5,"Media","Plan de riesgo y simulacro 2024",1,-1],
+["Nazareth",545327,973226,8.80417,-80.58783,"Fuera",1.35,"San Juan → Coclé del Norte","Sí",6.0,"Media","Prioridad de contratación local",1,-1],
+["Coclesito",548703,973595,8.80747,-80.55713,"Fuera",4.73,"San Juan → Coclé del Norte","Sí",9.3,"Media","Oficinas de Relaciones Comunitarias",-1,-1],
+["Villa del Carmen",548997,973437,8.80604,-80.55446,"Fuera",5.02,"San Juan → Coclé del Norte","Sí",9.6,"Media","Reuniones comunitarias 2024",-1,2.4],
+["Río Caimito",535103,997134,9.0205,-80.68061,"Fuera",12.25,"Río Caimito (desembocadura)","No",13.5,"Media","1 km del puerto; fuera del mapa, al norte",0,0]];
+const BX=[525500,551000],BY=[969500,987500],WL=531948,DIV=978204;
+const s=document.getElementById('map'),fig=document.getElementById('fig');
+let sel=null;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const on=id=>document.getElementById(id).checked;
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color;};
+function draw(){
+  const W=fig.clientWidth,H=fig.clientHeight,small=W<520;
+  const k=Math.min(W/(BX[1]-BX[0]),H/(BY[1]-BY[0]));
+  const ox=(W-(BX[1]-BX[0])*k)/2,oy=(H-(BY[1]-BY[0])*k)/2;
+  const X=e=>ox+(e-BX[0])*k,Y=n=>oy+(BY[1]-n)*k;
+  const fs=small?11:13;let o='';
+  o+=`<defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="${css('--wa')}" stroke-width="1.2" opacity=".35"/></pattern></defs>`;
+  for(let e=526000;e<=550000;e+=2000)o+=`<line x1="${X(e)}" y1="${Y(BY[1])}" x2="${X(e)}" y2="${Y(BY[0])}" stroke="${css('--line')}"/>`+(small?'':`<text x="${X(e)+3}" y="${Y(BY[0])-5}" font-size="10" fill="${css('--mut')}">${e/1000}k E</text>`);
+  for(let n=970000;n<=986000;n+=2000)o+=`<line x1="${X(BX[0])}" y1="${Y(n)}" x2="${X(BX[1])}" y2="${Y(n)}" stroke="${css('--line')}"/>`+(small?'':`<text x="${X(BX[0])+4}" y="${Y(n)-4}" font-size="10" fill="${css('--mut')}">${n/1000}k N</text>`);
+  if(on('L-c')){o+=`<rect x="${X(WL)}" y="${Y(BY[1])}" width="${X(BX[1])-X(WL)}" height="${Y(BY[0])-Y(BY[1])}" fill="url(#h)"/><line x1="${X(WL)}" y1="${Y(BY[1])}" x2="${X(WL)}" y2="${Y(BY[0])}" stroke="${css('--wa')}" stroke-width="2" stroke-dasharray="7 5"/>`;
+    o+=`<text x="${X(WL)+6}" y="${Y(BY[1])+16}" font-size="${fs}" font-weight="700" fill="${css('--wa')}">Ley 44 · Coclé del Norte →</text><text x="${X(WL)+6}" y="${Y(BY[1])+16+fs+3}" font-size="${fs-1}" fill="${css('--wa')}">límite oeste E 531,933</text>`;}
+  if(on('L-z'))for(const z of Z){const p=z.pts.map(([e,n])=>X(e)+','+Y(n)).join(' ');o+=`<polygon points="${p}" fill="${css('--cu')}" fill-opacity=".18" stroke="${css('--cu')}" stroke-width="2"/>`;
+    const cx=z.pts.reduce((a,q)=>a+q[0],0)/z.pts.length,cy=z.z==='Zona 3'?973500:z.z==='Zona 1'?976200:z.z==='Zona 4'?974700:977200;
+    o+=`<text x="${X(z.z==='Zona 3'?536400:cx)}" y="${Y(cy)}" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="${fs+1}" fill="${css('--cu')}">${z.z}</text>`+(small?'':`<text x="${X(z.z==='Zona 3'?536400:cx)}" y="${Y(cy)+fs+2}" text-anchor="middle" font-size="${fs-1}" fill="${css('--cu')}">${z.ha.toLocaleString('es-PA')} ha</text>`);}
+  if(on('L-r')){o+=`<ellipse cx="${X(537600)}" cy="${Y(981900)}" rx="${2000*k}" ry="${2100*k}" fill="#8a8f94" fill-opacity=".45" stroke="#8a8f94" stroke-dasharray="4 3"/><text x="${X(537600)}" y="${Y(981900)}" text-anchor="middle" font-size="${fs-1}" fill="${css('--ink')}">Presa de relaves</text><text x="${X(537600)}" y="${Y(981900)+fs}" text-anchor="middle" font-size="${fs-2}" fill="${css('--mut')}">(aprox.)</text>`;}
+  if(on('L-d')){o+=`<line x1="${X(532300)}" y1="${Y(DIV)}" x2="${X(540990)}" y2="${Y(DIV)}" stroke="${css('--mut')}" stroke-width="1.6" stroke-dasharray="2 4"/>`+(small?'':`<text x="${X(533300)}" y="${Y(DIV)+14}" font-size="11" fill="${css('--mut')}">divisoria inferida</text>`);}
+  if(on('L-p'))C.forEach((c,i)=>{if(c[2]>BY[1])return;const x=X(c[1]),y=Y(c[2]),inn=c[5]!=='Fuera',r=sel===i?9:6.5;
+    o+=`<g class="pt" data-i="${i}" tabindex="0" role="button" aria-label="${esc(c[0])}" style="cursor:pointer">`+(sel===i?`<circle class="pulse" cx="${x}" cy="${y}" r="10" fill="none" stroke="${css('--in')}" opacity=".5"/>`:'')+
+    (inn?`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" fill="${css('--in')}" stroke="${css('--card')}" stroke-width="1.5"/>`:`<circle cx="${x}" cy="${y}" r="${r}" fill="${css('--card')}" stroke="${css('--ink')}" stroke-width="2"/>`)+
+    `<circle cx="${x}" cy="${y}" r="16" fill="transparent"/>`+(small&&!inn&&sel!==i?'':`<text x="${x+c[12]*11}" y="${y+c[13]*13+4}" text-anchor="${c[12]<0?'end':'start'}" font-size="${fs}" pointer-events="none" font-weight="${sel===i?700:600}" fill="${css('--ink')}" paint-order="stroke" stroke="${css('--card')}" stroke-width="3">${esc(c[0])}</text>`)+`</g>`;});
+  o+=`<text x="${W-12}" y="20" text-anchor="end" font-size="11" fill="${css('--mut')}">↑ N · 2 km</text><line x1="${W-12-2000*k}" y1="28" x2="${W-12}" y2="28" stroke="${css('--ink')}" stroke-width="2"/>`;
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=o;
+}
+function ficha(i){sel=i;const c=C[i],f=document.getElementById('ficha');
+  f.innerHTML=`<h3>${esc(c[0])}</h3><dl><dt>Concesión</dt><dd>${c[5]==='Fuera'?'<span class="tag t-out">Fuera</span>':'<span class="tag t-in">Dentro · '+esc(c[5])+'</span>'}</dd><dt>Al límite</dt><dd>${c[6].toFixed(2)} km</dd><dt>Cuenca</dt><dd>${esc(c[7])}</dd><dt>Cuenca Canal</dt><dd>${esc(c[8])}</dd><dt>A componentes</dt><dd>${c[9]} km</dd><dt>Exposición</dt><dd><span class="tag t-${c[10]==='Alta'?'alta':'media'}">${c[10]}</span></dd><dt>Lat, lon</dt><dd>${c[3]}, ${c[4]}</dd></dl><p class="hint" style="margin-top:8px">${esc(c[11])}</p>`;
+  draw();}
+document.querySelector('#tbl tbody').innerHTML=C.map((c,i)=>`<tr data-i="${i}"><td><b>${esc(c[0])}</b></td><td>${c[5]==='Fuera'?'<span class="tag t-out">Fuera</span>':'<span class="tag t-in">Dentro · '+esc(c[5])+'</span>'}</td><td class="n">${c[6].toFixed(2)}</td><td>${esc(c[7])}</td><td>${c[8].startsWith('Sí')?'<span class="tag t-si">'+esc(c[8])+'</span>':esc(c[8])}</td><td class="n">${c[9]}</td><td><span class="tag t-${c[10]==='Alta'?'alta':'media'}">${c[10]}</span></td></tr>`).join('');
+document.querySelector('#tbl tbody').addEventListener('click',e=>{const r=e.target.closest('tr');if(r){ficha(+r.dataset.i);document.getElementById('mapa').scrollIntoView({behavior:'smooth'});}});
+s.addEventListener('click',e=>{const g=e.target.closest('.pt');if(g)ficha(+g.dataset.i);});
+s.addEventListener('keydown',e=>{const g=e.target.closest('.pt');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ficha(+g.dataset.i);}});
+document.querySelectorAll('.layers input').forEach(x=>x.addEventListener('change',draw));
+const B=[["Zona 1",3310,680,0],["Zona 2",0,1177,5406],["Zona 3",549,0,0],["Zona 4",1793,0,0]],mx=6583;
+document.getElementById('bars').innerHTML=B.map(b=>`<div class="row"><b>${b[0]}</b><div class="bar" style="width:${(b[1]+b[2]+b[3])/mx*100}%"><i style="width:${b[1]/(b[1]+b[2]+b[3])*100}%;background:var(--wa)"></i><i style="width:${b[2]/(b[1]+b[2]+b[3])*100}%;background:color-mix(in srgb,var(--wa) 35%,transparent)"></i><i style="flex:1;background:var(--line)"></i></div><span class="n" style="text-align:right">${(b[1]+b[2]+b[3]).toLocaleString('es-PA')} ha</span></div>`).join('')+`<p style="font-size:15px;margin-top:10px">Total en la Cuenca del Canal: <b>5,652 ha</b> seguro, hasta <b>7,509 ha</b> si las franjas por confirmar drenan al Coclé del Norte.</p>`;
+const gj={type:"FeatureCollection",features:[...Z.map(z=>({type:"Feature",properties:{capa:"Concesión Ley 406",zona:z.z,ha_contrato:z.ha,corregimientos:z.c},geometry:{type:"Polygon",coordinates:[[]]}})),...C.map(c=>({type:"Feature",properties:{capa:"Comunidad",comunidad:c[0],concesion_ley406:c[5],dist_limite_km:c[6],cuenca:c[7],cuenca_canal:c[8],dist_componentes_km:c[9],exposicion:c[10]},geometry:{type:"Point",coordinates:[c[4],c[3]]}}))]};
+const ZLL=[[[-80.699728, 8.856975], [-80.627264, 8.856975], [-80.627264, 8.811686], [-80.699728, 8.811686], [-80.699728, 8.856975]], [[-80.754075, 8.911322], [-80.699728, 8.911322], [-80.699728, 8.811686], [-80.754075, 8.811686], [-80.754075, 8.911322]], [[-80.681611, 8.811686], [-80.627264, 8.811686], [-80.627264, 8.802714], [-80.643989, 8.802714], [-80.643989, 8.803636], [-80.645353, 8.803636], [-80.645353, 8.804956], [-80.651725, 8.804956], [-80.651725, 8.809078], [-80.654978, 8.809078], [-80.654978, 8.802714], [-80.681611, 8.802714], [-80.681611, 8.811686]], [[-80.627264, 8.847931], [-80.600133, 8.847931], [-80.600133, 8.793569], [-80.627264, 8.793569], [-80.627264, 8.847931]]];gj.features.slice(0,4).forEach((f,i)=>f.geometry.coordinates=[ZLL[i]]);
+document.getElementById('copy').addEventListener('click',async()=>{const t=document.getElementById('copied');try{await navigator.clipboard.writeText(JSON.stringify(gj));t.textContent='Copiado.';}catch(e){t.textContent='Tu navegador no permitió copiar.';}});
+const ro=new ResizeObserver(draw);ro.observe(fig);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+}
+</script>
+</body>
+</html>
